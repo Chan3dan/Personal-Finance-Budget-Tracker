@@ -10,7 +10,7 @@
     "lint": "node ./node_modules/eslint/bin/eslint.js .",
     "build": "node ./node_modules/vite/bin/vite.js build",
     "preview": "node ./node_modules/vite/bin/vite.js preview --host 0.0.0.0",
-    "build:github": "GITHUB_PAGES=true node ./node_modules/vite/bin/vite.js build"
+    "build:github": "node ./node_modules/vite/bin/vite.js build --base /Personal-Finance-Budget-Tracker/"
   },
   "keywords": [
     "react",
