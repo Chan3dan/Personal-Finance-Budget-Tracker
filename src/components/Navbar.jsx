@@ -1,5 +1,17 @@
 import React, { useState } from "react";
-import { FiCreditCard, FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
+
+function FinanceLogo() {
+  return (
+    <span className="logo-mark" aria-hidden="true">
+      <span className="logo-monogram">PF</span>
+      <svg viewBox="0 0 68 68" className="logo-chart" focusable="false">
+        <path d="M14 44 L26 34 L36 39 L52 22" />
+        <circle cx="52" cy="22" r="3.8" />
+      </svg>
+    </span>
+  );
+}
 
 export default function Navbar({ theme, onToggleTheme }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -7,9 +19,7 @@ export default function Navbar({ theme, onToggleTheme }) {
   return (
     <header className="navbar">
       <div className="nav-brand">
-        <span className="logo-mark">
-          <FiCreditCard />
-        </span>
+        <FinanceLogo />
         <div>
           <strong>Personal Finance</strong>
           <span>Budget Tracker</span>

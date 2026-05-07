@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { FiDownload, FiRefreshCcw, FiTrash } from "react-icons/fi";
+import ConfirmDialog from "./components/ConfirmDialog";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Toast from "./components/Toast";
@@ -27,6 +28,7 @@ export default function App() {
   const [filters, setFilters] = useState(defaultFilters);
   const [editingTransaction, setEditingTransaction] = useState(null);
   const [toast, setToast] = useState(null);
+  const [confirmDialog, setConfirmDialog] = useState(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -50,25 +52,34 @@ export default function App() {
   }
 
   function deleteTransaction(id) {
-    const confirmed = window.confirm("Delete this transaction permanently?");
-    if (!confirmed) {
-      return;
-    }
-
-    setTransactions((current) => current.filter((transaction) => transaction.id !== id));
-    showToast("Transaction deleted.", "info");
+    setConfirmDialog({
+      title: "Delete transaction?",
+      message: "This transaction will be removed from your local records.",
+      confirmLabel: "Delete",
+      action: () => {
+        setTransactions((current) => current.filter((transaction) => transaction.id !== id));
+        showToast("Transaction deleted.", "info");
+      }
+    });
   }
 
   function resetAllData() {
-    const confirmed = window.confirm("Reset all transactions and budget data?");
-    if (!confirmed) {
-      return;
-    }
+    setConfirmDialog({
+      title: "Reset all data?",
+      message: "All transactions and monthly budget values will be cleared from this browser.",
+      confirmLabel: "Reset Data",
+      action: () => {
+        setTransactions([]);
+        setBudget(0);
+        setEditingTransaction(null);
+        showToast("All data has been reset.", "info");
+      }
+    });
+  }
 
-    setTransactions([]);
-    setBudget(0);
-    setEditingTransaction(null);
-    showToast("All data has been reset.", "info");
+  function confirmAction() {
+    confirmDialog?.action();
+    setConfirmDialog(null);
   }
 
   function importSampleData() {
@@ -144,6 +155,11 @@ export default function App() {
 
       <Footer />
       <Toast toast={toast} />
+      <ConfirmDialog
+        dialog={confirmDialog}
+        onCancel={() => setConfirmDialog(null)}
+        onConfirm={confirmAction}
+      />
     </div>
   );
 }
